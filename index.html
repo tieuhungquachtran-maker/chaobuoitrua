@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lời chúc</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+background:linear-gradient(135deg,#ff69b4,#000000);
+font-family:sans-serif;
+}
+
+/* chữ */
+
+.text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:50px;
+color:black;
+animation:nhapnhay 2s infinite alternate;
+}
+
+@keyframes nhapnhay{
+from{opacity:0.7;}
+to{opacity:1;}
+}
+
+/* sao */
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:sao 2s infinite alternate;
+}
+
+@keyframes sao{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* tim */
+
+.heart{
+position:absolute;
+font-size:20px;
+color:#ff1493;
+animation:bay 6s linear forwards;
+}
+
+@keyframes bay{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="text">Chào buổi trưa em !</div>
+
+<script>
+
+/* tạo sao */
+
+for(let i=0;i<100;i++){
+
+let star=document.createElement("div")
+
+star.className="star"
+
+star.style.left=Math.random()*100+"vw"
+star.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(star)
+
+}
+
+/* tim bay khắp màn hình */
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+
+heart.innerHTML="💗"
+
+heart.className="heart"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.bottom="-20px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},6000)
+
+},400)
+
+/* click tạo tim */
+
+document.addEventListener("click",function(e){
+
+let heart=document.createElement("div")
+
+heart.innerHTML="❤️"
+
+heart.className="heart"
+
+heart.style.left=e.clientX+"px"
+heart.style.top=e.clientY+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},3000)
+
+})
+
+</script>
+
+</body>
+</html>
